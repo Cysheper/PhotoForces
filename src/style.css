@@ -1,0 +1,109 @@
+:root{
+  /* 主题变量 */
+  --bg: linear-gradient(180deg,#f7f9ff 0%, #f0f6ff 50%, #fdf6ff 100%);
+  --panel: rgba(255,255,255,0.9);
+  --glass: rgba(255,255,255,0.6);
+  --text: #071028;
+  --muted: #6b7280;
+  --accent: linear-gradient(90deg,#6ea8ff,#8b5cf6);
+  --accent-solid: #5b8cff;
+  --border: rgba(15,23,42,0.06);
+  --shadow: 0 10px 30px rgba(11,20,40,0.12);
+  --glow: 0 10px 40px rgba(139,92,246,0.12);
+  --glass-border: rgba(255,255,255,0.45);
+
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a{
+  font-weight:600;
+  color:var(--accent-solid);
+  text-decoration:none;
+}
+a:hover{ filter:brightness(1.05); transform:translateY(-1px) }
+
+body{
+  margin:0;
+  min-width:320px;
+  min-height:100vh;
+  background: var(--bg);
+  color:var(--text);
+}
+
+h1{ font-size:2.4em; line-height:1.15 }
+
+button{
+  border-radius:12px;
+  border: none;
+  padding:0.6rem 1rem;
+  font-size:0.95rem;
+  font-weight:700;
+  font-family:inherit;
+  background: linear-gradient(90deg,#ffffff00,#ffffff00);
+  color:var(--accent-solid);
+  cursor:pointer;
+  transition: all .16s cubic-bezier(.2,.9,.2,1);
+  box-shadow: 0 6px 18px rgba(11,20,40,0.06);
+}
+button:hover{ transform: translateY(-3px) scale(1.02); filter:drop-shadow(var(--glow)); }
+
+.btn-primary{ background: linear-gradient(90deg,#6ea8ff,#8b5cf6); color: white; box-shadow: 0 12px 32px rgba(139,92,246,0.18) }
+.btn-ghost{ background: transparent; border:1px solid rgba(255,255,255,0.06); color:var(--text) }
+
+#app{ width:100%; height:100%; }
+
+.card{ padding:1rem; border-radius:14px; background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.5)); backdrop-filter: blur(6px); border:1px solid var(--glass-border); box-shadow: var(--shadow) }
+#app{ width:100%; height:100%; }
+
+/* 16:9 全屏适配容器 */
+.app-root{ margin:0 auto; display:flex; flex-direction:column; box-sizing:border-box; width:100vw; height:calc(100vw * 9 / 16); }
+@media (max-aspect-ratio: 16/9){ .app-root{ width: calc(100vh * 16 / 9); height:100vh } }
+
+.page{ background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.72)); color:var(--text); border-radius:14px; padding:18px; box-shadow: var(--shadow); border:1px solid var(--glass-border); }
+
+/* 卡片化网格与交互 */
+.grid .card{ transition: transform .36s cubic-bezier(.2,.9,.2,1), box-shadow .36s }
+.grid .card:hover{ transform: translateY(-10px) rotate(-0.3deg); box-shadow: 0 30px 70px rgba(11,20,40,0.12) }
+.card-badge{ position:absolute; top:12px; left:12px; padding:6px 8px; border-radius:999px; font-weight:700; background: linear-gradient(90deg,#ffb86b,#ff7ab6); color:white; box-shadow: 0 6px 18px rgba(255,122,182,0.12) }
+
+/* hover 高光 */
+.highlight-shine{ position: absolute; inset: -40% -40% auto auto; width: 60%; height: 40%; background: radial-gradient(ellipse at left top, rgba(255,255,255,0.9), rgba(255,255,255,0.06)); transform: rotate(-20deg); pointer-events: none; mix-blend-mode: overlay }
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: linear-gradient(180deg,#071428 0%, #08132a 60%, #0b1021 100%);
+    --panel: rgba(8,12,20,0.6);
+    --text: rgba(255,255,255,0.96);
+    --muted: #9aa4b2;
+    --accent: linear-gradient(90deg,#3dd3ff,#7c5cff);
+    --accent-solid: #66bfff;
+    --border: rgba(255,255,255,0.04);
+    --shadow: 0 12px 36px rgba(2,6,23,0.6);
+    --glow: 0 10px 40px rgba(110,168,255,0.08);
+  }
+}
+
+/* 弹窗/悬浮面板 特效 */
+.popover-overlay{ backdrop-filter: blur(4px) }
+.popover{ border-radius:14px; padding:18px; border:1px solid rgba(255,255,255,0.06); box-shadow: 0 30px 80px rgba(2,6,23,0.36); background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.78)) }
+.popover img{ border-radius:10px; box-shadow: 0 12px 34px rgba(2,6,23,0.18) }
+.popover .title{ display:flex; align-items:center; gap:8px }
+.popover .title::after{ content:''; flex:1; height:1px; background: linear-gradient(90deg, transparent, rgba(0,0,0,0.04)); margin-left:12px }
+.copy{ background: linear-gradient(90deg,#ffffff,#ffffff); border-radius:8px }
+
+/* 微交互：入场微动画 */
+.pop-enter-from{ transform: translateY(12px) scale(.98); opacity:0 }
+.pop-enter-active{ transition: all 220ms cubic-bezier(.2,.9,.2,1) }
+.pop-leave-active{ transition: all 160ms cubic-bezier(.3,.84,.33,1) }
+
+/* 按钮微样式 */
+.actions .rename{ background: linear-gradient(90deg,#ffd47a,#ff7ab6); color:#1b1230 }
+.actions .danger{ background: linear-gradient(90deg,#ff7a7a,#ff5a5a); color:white }
+
